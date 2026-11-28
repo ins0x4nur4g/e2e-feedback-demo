@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Feedback Box</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 3rem auto; padding: 0 1rem; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    input, textarea { width: 100%; padding: .5rem; margin-top: .25rem; box-sizing: border-box; }
+    button { margin-top: 1rem; padding: .6rem 1.2rem; }
+    #status { margin-top: 1rem; font-weight: 600; }
+    .error { color: #b00020; }
+    .ok { color: #0a7a30; }
+  </style>
+</head>
+<body>
+  <h1>Feedback Box</h1>
+  <p>A tiny demo app for trying the e2e testing framework.</p>
+  <form id="feedback-form" novalidate>
+    <label for="name">Your name</label>
+    <input id="name" name="name" type="text" autocomplete="off">
+    <label for="message">Feedback</label>
+    <textarea id="message" name="message" rows="4"></textarea>
+    <button type="submit">Send feedback</button>
+  </form>
+  <div id="status" role="status" aria-live="polite"></div>
+  <script>
+    const form = document.getElementById('feedback-form');
+    const status = document.getElementById('status');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if (!name || !message) {
+        status.textContent = 'Please fill in both fields.';
+        status.className = 'error';
+        return;
+      }
+      status.textContent = 'Thanks, ' + name + '! Feedback received.';
+      status.className = 'ok';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
